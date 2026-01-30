@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAGRA | Un sistema para dejar de pelearte con tu cuerpo</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fffffa;
+            color: #0c1618;
+            scroll-behavior: smooth;
+        }
+        ::selection {
+            background-color: rgba(255, 116, 119, 0.3);
+            color: #0c1618;
+        }
+        .bg-soft-pink { background-color: #ff7477; }
+        .text-soft-pink { color: #ff7477; }
+        .bg-accent-red { background-color: #ea1744; }
+        
+        /* Animaciones suaves */
+        .fade-in {
+            animation: fadeIn 1s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/"
+  }
+}
+</script>
+</head>
+<body class="antialiased">
+
+    <!-- NAVEGACIÓN -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-[#fffffa]/90 backdrop-blur-md border-b border-[#0c1618]/5">
+        <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+            <span class="font-semibold tracking-widest text-[#0c1618] uppercase">Magra</span>
+            <button 
+                onclick="scrollToCheckout()"
+                class="text-xs font-medium uppercase tracking-widest text-[#0c1618]/60 hover:text-[#0c1618] transition-colors"
+            >
+                Acceso
+            </button>
+        </div>
+    </nav>
+
+    <main class="pt-16">
+        
+        <!-- SECCIÓN 1: HERO -->
+        <section class="relative overflow-hidden py-24 md:py-32 lg:py-40">
+            <div class="absolute top-0 right-0 -z-10 h-[500px] w-[500px] rounded-full bg-[#ff7477]/10 blur-3xl opacity-40 transform translate-x-1/2 -translate-y-1/2"></div>
+            <div class="max-w-4xl mx-auto px-6 text-center fade-in">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-light text-[#0c1618] leading-tight md:leading-tight mb-8">
+                    Un sistema para dejar de <br class="hidden md:block"> 
+                    <span class="text-[#ff7477] font-semibold">pelearte con tu cuerpo</span>
+                </h1>
+                
+                <p class="text-lg md:text-xl text-[#0c1618]/80 mb-10 max-w-2xl mx-auto leading-relaxed font-light">
+                    No necesitás más fuerza de voluntad.<br>
+                    <span class="text-[#0c1618] font-medium">Necesitás menos decisiones.</span>
+                </p>
+
+                <div class="mb-10 flex justify-center">
+                    <img 
+                        src="https://i.imgur.com/HHQJA93.png" 
+                        alt="MAGRA Sistema" 
+                        class="w-full max-w-[320px] md:max-w-[400px] rounded-2xl shadow-xl shadow-[#0c1618]/5 transition-transform hover:scale-[1.02] duration-500"
+                    >
+                </div>
+
+                <button 
+                    onclick="scrollToCheckout()"
+                    class="group relative inline-flex items-center justify-center px-10 py-5 font-medium text-white transition-all duration-300 bg-[#ea1744] rounded-full hover:bg-[#ea1744]/90 hover:shadow-2xl hover:-translate-y-1 active:scale-95"
+                >
+                    <span class="mr-2 text-white">👉</span>
+                    Entrar al sistema Magra
+                </button>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: VALIDACIÓN -->
+        <section class="bg-white py-24 border-y border-[#0c1618]/5">
+            <div class="max-w-2xl mx-auto px-6 text-center">
+                <div class="space-y-4">
+                    <p class="text-xl md:text-2xl text-[#0c1618] font-light leading-snug italic">"No estás rota."</p>
+                    <p class="text-xl md:text-2xl text-[#0c1618] font-light leading-snug italic">"No te falta disciplina."</p>
+                    <p class="text-xl md:text-2xl text-[#0c1618]/70 font-light leading-snug">Estás cansada de pensar todo el tiempo en lo mismo.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: STORYTELLING -->
+        <section class="py-24 md:py-32">
+            <div class="max-w-3xl mx-auto px-6">
+                
+                <div class="flex items-center gap-3 mb-8">
+                    <span class="text-2xl">🧠</span>
+                    <h2 class="text-xl md:text-2xl font-medium text-[#0c1618] uppercase tracking-widest">POR QUÉ EXISTE MAGRA</h2>
+                </div>
+                <div class="space-y-6 text-lg text-[#0c1618]/80 leading-relaxed font-light">
+                    <p>Magra fue creado para un tipo de persona muy específica.</p>
+                    <p>Personas que ya saben. Que ya leyeron. Que ya probaron. Que ya hicieron “lo correcto”.</p>
+                    <p>Y aun así… siguen sintiendo que algo no termina de encajar.</p>
+                    <p class="text-[#0c1618] font-normal border-l-2 border-[#a71d31]/50 pl-6 py-2 bg-white shadow-sm border border-[#0c1618]/5 rounded-r-lg">
+                        No porque no puedan. Sino porque están mentalmente agotadas.
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-3 mb-8 mt-24">
+                    <span class="text-2xl">👤</span>
+                    <h2 class="text-xl md:text-2xl font-medium text-[#0c1618] uppercase tracking-widest">¿A QUIÉN AYUDA MAGRA?</h2>
+                </div>
+                <div class="space-y-6 text-lg text-[#0c1618]/80 leading-relaxed font-light">
+                    <p>A adultos funcionales.</p>
+                    <ul class="space-y-2 list-disc list-inside marker:text-[#a71d31]">
+                        <li>Personas inteligentes.</li>
+                        <li>Responsables.</li>
+                        <li>Que trabajan, cumplen, piensan.</li>
+                    </ul>
+                    <p>Por fuera, todo está en orden. Por dentro, hay una pelea constante con el cuerpo y con la cabeza.</p>
+                    <p class="text-[#0c1618] font-medium italic border-b border-[#a71d31]/30 inline-block pb-1">
+                        No es ignorancia. Es exceso de conciencia sin estructura.
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-3 mb-8 mt-24">
+                    <span class="text-2xl">🔍</span>
+                    <h2 class="text-xl md:text-2xl font-medium text-[#0c1618] uppercase tracking-widest">EL PROBLEMA REAL (EL QUE NADIE EXPLICA)</h2>
+                </div>
+                <div class="space-y-6 text-lg text-[#0c1618]/80 leading-relaxed font-light">
+                    <p>El problema no es la comida. No es el ejercicio. No es la disciplina.</p>
+                    <p class="text-[#0c1618] font-normal">El problema es vivir todos los días tomando decisiones:</p>
+                    <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-base">
+                        <li class="flex items-center gap-2 text-[#0c1618]/70"><span class="w-1.5 h-1.5 rounded-full bg-[#a71d31]"></span> qué comer</li>
+                        <li class="flex items-center gap-2 text-[#0c1618]/70"><span class="w-1.5 h-1.5 rounded-full bg-[#a71d31]"></span> cuánto</li>
+                        <li class="flex items-center gap-2 text-[#0c1618]/70"><span class="w-1.5 h-1.5 rounded-full bg-[#a71d31]"></span> cuándo</li>
+                        <li class="flex items-center gap-2 text-[#0c1618]/70"><span class="w-1.5 h-1.5 rounded-full bg-[#a71d31]"></span> si “rompí” o no</li>
+                        <li class="flex items-center gap-2 text-[#0c1618]/70"><span class="w-1.5 h-1.5 rounded-full bg-[#a71d31]"></span> si empiezo de nuevo mañana</li>
+                    </ul>
+                    <p>Eso desgasta. Y cuando la cabeza se cansa, el cuerpo deja de responder.</p>
+                </div>
+
+                <div class="flex items-center gap-3 mb-8 mt-24">
+                    <span class="text-2xl">🎯</span>
+                    <h2 class="text-xl md:text-2xl font-medium text-[#0c1618] uppercase tracking-widest">LA INTENCIÓN DETRÁS DE MAGRA</h2>
+                </div>
+                <div class="space-y-6 text-lg text-[#0c1618]/80 leading-relaxed font-light">
+                    <p>Magra no fue creado para motivar. <br> Fue creado para quitar presión.</p>
+                    <p class="bg-white p-6 rounded-2xl border border-[#0c1618]/5 shadow-sm">
+                        Que no tengas que pensar todo el tiempo en lo mismo. <br>
+                        Que no tengas que pelearte con vos. <br>
+                        Que no tengas que empezar de cero cada lunes.
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-3 mb-8 mt-24">
+                    <span class="text-2xl">🧩</span>
+                    <h2 class="text-xl md:text-2xl font-medium text-[#0c1618] uppercase tracking-widest">LA SOLUCIÓN: UN SISTEMA, NO UNA PROMESA</h2>
+                </div>
+                <div class="space-y-8 text-lg text-[#0c1618]/80 leading-relaxed font-light">
+                    <p>Magra es un sistema automatizado, no una dieta.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="bg-[#a71d31] p-8 rounded-3xl transition-all hover:-translate-y-1 shadow-xl">
+                            <span class="text-3xl block mb-4">📘</span>
+                            <h3 class="text-white font-semibold mb-4 text-xl">El PDF</h3>
+                            <ul class="space-y-3 text-base text-white/80">
+                                <li>• Ordena la cabeza</li>
+                                <li>• Explica el patrón</li>
+                                <li>• Da claridad y alivio</li>
+                            </ul>
+                        </div>
+                        <div class="bg-[#a71d31] p-8 rounded-3xl transition-all hover:-translate-y-1 shadow-xl">
+                            <span class="text-3xl block mb-4">📲</span>
+                            <h3 class="text-white font-semibold mb-4 text-xl">La aplicación</h3>
+                            <ul class="space-y-3 text-base text-white/80">
+                                <li>• Te guía día a día</li>
+                                <li>• Te ordena</li>
+                                <li>• Te sostiene cuando baja la energía</li>
+                                <li>• Evita que vuelvas al caos</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 mb-8 mt-24">
+                    <span class="text-2xl">🔄</span>
+                    <h2 class="text-xl md:text-2xl font-medium text-[#0c1618] uppercase tracking-widest">CUANDO LA CABEZA SE ORDENA, EL CUERPO SIGUE</h2>
+                </div>
+                <div class="space-y-6 text-lg text-[#0c1618]/80 leading-relaxed font-light">
+                    <p>Magra no fuerza resultados. <span class="text-[#0c1618] font-medium text-2xl italic block mt-4">Los habilita.</span></p>
+                    <div class="pt-8 flex justify-center">
+                        <img 
+                            src="https://i.imgur.com/zuYtcoz.png" 
+                            alt="MAGRA Transformación" 
+                            class="w-full max-w-[400px] rounded-2xl shadow-lg shadow-[#0c1618]/5"
+                        >
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: TESTIMONIOS Y FINAL CTA -->
+        <section class="py-24 md:py-32 relative">
+            <div class="max-w-2xl mx-auto px-6 text-center">
+                <div class="w-12 h-px bg-[#0c1618]/20 mx-auto mb-16"></div>
+                <h3 class="text-sm md:text-base font-medium text-[#0c1618]/40 uppercase tracking-[0.3em] mb-16">Testimonios reales</h3>
+
+                <div class="space-y-32 mb-32">
+                    <div class="flex flex-col items-center">
+                        <div class="mb-8 overflow-hidden rounded-2xl shadow-xl shadow-[#0c1618]/5">
+                            <img src="https://i.imgur.com/7bfiFJ7.png" alt="Laura" class="w-full max-w-[320px] object-cover">
+                        </div>
+                        <blockquote class="relative max-w-lg px-4">
+                            <span class="absolute -top-6 -left-4 text-6xl text-[#ff7477]/20 font-serif">“</span>
+                            <p class="text-lg md:text-xl text-[#0c1618]/80 italic leading-relaxed font-light">
+                                “Yo no necesitaba más motivación. Ya sabía qué comer, qué evitar, qué ‘debería’ hacer. Lo que me agotaba era pensar todo el día en eso. MAGRA me sacó ese ruido de la cabeza.”
+                            </p>
+                            <footer class="mt-6 text-[#0c1618] font-medium tracking-wide">— Laura, 35 años</footer>
+                        </blockquote>
+                    </div>
+
+                    <div class="flex flex-col items-center">
+                        <div class="mb-8 overflow-hidden rounded-2xl shadow-xl shadow-[#0c1618]/5">
+                            <img src="https://i.imgur.com/dM62d4F.png" alt="Marta" class="w-full max-w-[320px] object-cover">
+                        </div>
+                        <blockquote class="relative max-w-lg px-4">
+                            <span class="absolute -top-6 -left-4 text-6xl text-[#ff7477]/20 font-serif">“</span>
+                            <p class="text-lg md:text-xl text-[#0c1618]/80 italic leading-relaxed font-light">
+                                “A mi edad ya no buscaba resultados rápidos. Estaba cansada de empezar y abandonar. MAGRA me dio algo distinto: tranquilidad.”
+                            </p>
+                            <footer class="mt-6 text-[#0c1618] font-medium tracking-wide">— Marta, 60 años</footer>
+                        </blockquote>
+                    </div>
+                </div>
+
+                <h2 class="text-3xl md:text-4xl font-light text-[#0c1618] mb-10 leading-tight">
+                    No es un nuevo intento. <br>
+                    <span class="text-[#ff7477] font-semibold">Es una nueva forma de sostenerte.</span>
+                </h2>
+                
+                <button 
+                    onclick="scrollToCheckout()"
+                    class="group relative inline-flex items-center justify-center px-10 py-5 font-medium text-white transition-all duration-300 bg-[#ea1744] rounded-full hover:bg-[#ea1744]/90 hover:shadow-2xl hover:-translate-y-1 active:scale-95"
+                >
+                    <span class="mr-2 text-white">👉</span>
+                    Entrar al sistema Magra
+                </button>
+
+                <div class="mt-12 mb-8 flex justify-center">
+                    <img src="https://i.imgur.com/z8ZdCDa.png" alt="MAGRA Acceso" class="w-full max-w-[360px] rounded-2xl shadow-xl shadow-[#0c1618]/5">
+                </div>
+                <p class="mt-8 text-[#0c1618]/50 text-sm font-light tracking-wide italic">Acceso inmediato al sistema y la aplicación.</p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 5: CHECKOUT -->
+        <section id="checkout" class="bg-[#ff2d55] py-20 md:py-32">
+            <div class="max-w-xl mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h1 class="text-3xl md:text-4xl font-bold text-black mb-4 leading-tight">Estás a un paso de dejar de pelearte con vos</h1>
+                    <p class="text-[#0047ab] font-medium text-lg">No es un impulso. Es una decisión consciente.</p>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-sm rounded-3xl p-8 mb-10 border border-white/20">
+                    <h2 class="text-black font-semibold text-xl mb-6">Con tu acceso a MAGRA recibís:</h2>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-3 text-black">
+                            <div class="w-5 h-5 bg-[#0047ab] rounded-full flex items-center justify-center text-white text-[10px] font-bold">✓</div>
+                            <span class="text-lg font-light">Acceso completo a la aplicación</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-black">
+                            <div class="w-5 h-5 bg-[#0047ab] rounded-full flex items-center justify-center text-white text-[10px] font-bold">✓</div>
+                            <span class="text-lg font-light">PDF guía para ordenar la cabeza</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-black">
+                            <div class="w-5 h-5 bg-[#0047ab] rounded-full flex items-center justify-center text-white text-[10px] font-bold">✓</div>
+                            <span class="text-lg font-light">Uso diario sin presión</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="text-center mb-10">
+                    <div class="flex flex-col items-center gap-1">
+                        <span class="text-black/50 line-through text-2xl font-light">$47</span>
+                        <span class="text-black text-7xl font-black tracking-tighter">$7</span>
+                    </div>
+                </div>
+
+                <div class="mb-12">
+                    <a href="https://pay.hotmart.com/T104108935B" target="_blank" rel="noopener noreferrer" class="block text-center w-full py-6 bg-black text-white rounded-2xl font-bold text-xl md:text-2xl shadow-2xl transition-all hover:scale-[1.02] active:scale-95">
+                        👉 Quiero dejar de empezar de cero
+                    </a>
+                </div>
+
+                <div class="text-center space-y-6">
+                    <p class="text-black text-xl font-medium">No necesitás motivarte. <br> <span class="text-[#0047ab] font-semibold">El sistema te acompaña.</span></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="py-12 border-t border-[#0c1618]/10">
+        <div class="max-w-5xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <span class="font-bold tracking-tighter text-[#0c1618] text-xl italic">MAGRA</span>
+                <span class="text-[#0c1618]/20 font-light px-2">|</span>
+                <span class="text-[#0c1618]/40 text-xs uppercase tracking-widest font-medium">Sostenibilidad Real</span>
+            </div>
+            <div class="flex gap-8 text-xs font-medium uppercase tracking-widest text-[#0c1618]/50">
+                <a href="#" class="hover:text-[#ff7477]">Términos</a>
+                <a href="#" class="hover:text-[#ff7477]">Privacidad</a>
+                <a href="#" class="hover:text-[#ff7477]">Contacto</a>
+            </div>
+            <p class="text-[10px] text-[#0c1618]/30 font-light uppercase tracking-[0.2em]">&copy; 2025 Magra System.</p>
+        </div>
+    </footer>
+
+    <script>
+        function scrollToCheckout() {
+            document.getElementById('checkout').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+
+</body>
+</html>
